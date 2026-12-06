@@ -1046,3 +1046,11 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+
+def figlet_badge(text, font="standard", tag="VERIFIED AUDIT"):
+    art = figlet_format(text, font=font).rstrip("\n")
+    lines = art.splitlines()
+    width = max(len(line) for line in lines) if lines else 20
+    border = "=" * (width + 4)
+    framed = "\n".join(f"| {line.ljust(width)} |" for line in lines)
+    return f"{border}\n{framed}\n{border}\n[{tag}] Customized pyfiglet build"
